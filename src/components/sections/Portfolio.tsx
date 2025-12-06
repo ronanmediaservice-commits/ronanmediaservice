@@ -120,6 +120,8 @@ export const Portfolio = ({ projects = [] }: PortfolioProps) => {
                                             loop
                                             playsInline
                                             autoPlay
+                                            webkit-playsinline="true"
+                                            x-webkit-airplay="allow"
                                             poster={item.mainImage ? urlFor(item.mainImage).width(800).url() : undefined}
                                         />
                                     ) : (
@@ -160,7 +162,7 @@ export const Portfolio = ({ projects = [] }: PortfolioProps) => {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 backdrop-blur-md p-4"
+                            className="fixed inset-0 z-[60] flex items-center justify-center bg-black md:bg-black/95 md:backdrop-blur-md md:p-4"
                             onClick={() => setSelectedId(null)}
                         >
                             {/* Close Button */}
@@ -171,16 +173,16 @@ export const Portfolio = ({ projects = [] }: PortfolioProps) => {
                                 <X size={24} />
                             </button>
 
-                            {/* Nav Buttons */}
+                            {/* Nav Buttons - Hidden on mobile for cleaner look */}
                             <button
-                                className="absolute left-2 md:left-8 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-white hover:text-black transition-all z-50 backdrop-blur-sm"
+                                className="hidden md:block absolute left-2 md:left-8 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-white hover:text-black transition-all z-50 backdrop-blur-sm"
                                 onClick={handlePrev}
                                 aria-label="Previous project"
                             >
                                 <ChevronLeft size={24} className="md:w-8 md:h-8" />
                             </button>
                             <button
-                                className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-white hover:text-black transition-all z-50 backdrop-blur-sm"
+                                className="hidden md:block absolute right-2 md:right-8 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-white hover:text-black transition-all z-50 backdrop-blur-sm"
                                 onClick={handleNext}
                                 aria-label="Next project"
                             >
@@ -189,7 +191,7 @@ export const Portfolio = ({ projects = [] }: PortfolioProps) => {
 
                             <motion.div
                                 layoutId={`card-${selectedProject._id}`}
-                                className="relative w-full max-w-7xl max-h-[85vh] rounded-2xl overflow-hidden shadow-2xl bg-black"
+                                className="relative w-full h-full md:max-w-7xl md:max-h-[85vh] md:rounded-2xl overflow-hidden shadow-2xl bg-black"
                                 onClick={(e) => e.stopPropagation()}
                                 drag="x"
                                 dragConstraints={{ left: 0, right: 0 }}
@@ -205,19 +207,22 @@ export const Portfolio = ({ projects = [] }: PortfolioProps) => {
                                 }}
                             >
                                 {selectedProject.mediaType === 'video' && selectedProject.videoUrl ? (
-                                    <div className="w-full h-full flex items-center justify-center bg-black aspect-video max-h-[85vh]">
+                                    <div className="w-full h-full flex items-center justify-center bg-black">
                                         <video
                                             src={selectedProject.videoUrl}
-                                            className="w-full h-full object-contain"
+                                            className="w-full h-full object-cover md:object-contain"
                                             controls
                                             autoPlay
                                             playsInline
+                                            webkit-playsinline="true"
+                                            x-webkit-airplay="allow"
                                             controlsList="nodownload"
+                                            preload="metadata"
                                         />
                                     </div>
                                 ) : (
                                     selectedProject.mainImage && (
-                                        <div className="relative w-full h-[60vh] md:h-[85vh]">
+                                        <div className="relative w-full h-full md:h-[85vh] flex items-center justify-center">
                                             <Image
                                                 src={urlFor(selectedProject.mainImage).url()}
                                                 alt={selectedProject.title}
@@ -229,16 +234,16 @@ export const Portfolio = ({ projects = [] }: PortfolioProps) => {
                                     )
                                 )}
 
-                                {/* Caption Overlay */}
-                                <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none">
+                                {/* Caption Overlay - Instagram style */}
+                                <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8 bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none">
                                     <motion.div
                                         initial={{ opacity: 0, y: 20 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: 0.2 }}
                                     >
-                                        <h3 className="text-2xl md:text-4xl font-bold text-white mb-2">{selectedProject.title}</h3>
-                                        <div className="flex items-center gap-4">
-                                            <span className="px-3 py-1 rounded-full bg-accent text-black text-xs md:text-sm font-bold uppercase tracking-wider">
+                                        <h3 className="text-lg md:text-4xl font-bold text-white mb-1 md:mb-2">{selectedProject.title}</h3>
+                                        <div className="flex items-center gap-2 md:gap-4">
+                                            <span className="px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-accent text-black text-[10px] md:text-sm font-bold uppercase tracking-wider">
                                                 {selectedProject.category}
                                             </span>
                                         </div>
