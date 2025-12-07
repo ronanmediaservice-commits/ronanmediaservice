@@ -2,10 +2,11 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence, PanInfo } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 import { urlFor } from '@/sanity/lib/image';
+import { ZoomableImage } from '@/components/ui/ZoomableImage';
 import { X, Play, Maximize2, ChevronLeft, ChevronRight, Video, Image as ImageIcon } from 'lucide-react';
 
 const categories = ['All', 'Video Production', 'Brand Identity', 'Motion Graphics', 'Photography', 'Reels'];
@@ -15,6 +16,7 @@ interface Project {
     title: string;
     slug: { current: string };
     category: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     mainImage: any;
     mediaType?: 'image' | 'video';
     videoUrl?: string;
@@ -28,16 +30,13 @@ export const Portfolio = ({ projects = [] }: PortfolioProps) => {
     const [activeCategory, setActiveCategory] = useState('All');
     const [selectedId, setSelectedId] = useState<string | null>(null);
 
-    // If no projects are passed (e.g. during loading or error), use an empty array
-    const safeProjects = projects || [];
-
     const filteredItems = React.useMemo(() => {
         return activeCategory === 'All'
-            ? safeProjects
-            : safeProjects.filter(item => item.category === activeCategory);
-    }, [activeCategory, safeProjects]);
+            ? projects
+            : projects.filter(item => item.category === activeCategory);
+    }, [activeCategory, projects]);
 
-    const selectedProject = safeProjects.find(p => p._id === selectedId);
+    const selectedProject = projects.find(p => p._id === selectedId);
 
     // Navigation handlers
     const handleNext = useCallback((e?: React.MouseEvent) => {

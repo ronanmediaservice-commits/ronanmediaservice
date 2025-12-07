@@ -50,10 +50,10 @@ export default async function AboutPage() {
                     <div className="space-y-6">
                         <h2 className="text-3xl md:text-4xl font-bold font-heading">The Genesis</h2>
                         <p className="text-lg leading-relaxed text-muted-foreground">
-                            It began with a simple belief: that every brand, every individual, and every idea has a story waiting to be told. Founded in 2026, Mediia emerged from the convergence of cinema, technology, and design. We didn't just want to take photos or shoot videos; we wanted to capture the essence of a moment.
+                            It began with a simple belief: that every brand, every individual, and every idea has a story waiting to be told. Founded in 2026, Mediia emerged from the convergence of cinema, technology, and design. We didn&apos;t just want to take photos or shoot videos; we wanted to capture the essence of a moment.
                         </p>
                         <p className="text-lg leading-relaxed text-muted-foreground">
-                            What started as a small passionate team in a garage studio has now evolved into a premier global agency. We've weathered the shifts in digital trends, always staying ahead of the curve, embracing new technologies like AI and VR while staying true to the timeless principles of composition and lighting.
+                            What started as a small passionate team in a garage studio has now evolved into a premier global agency. We&apos;ve weathered the shifts in digital trends, always staying ahead of the curve, embracing new technologies like AI and VR while staying true to the timeless principles of composition and lighting.
                         </p>
                     </div>
 
@@ -69,7 +69,7 @@ export default async function AboutPage() {
                         <div className="space-y-6">
                             <h2 className="text-3xl md:text-4xl font-bold font-heading">Our Philosophy</h2>
                             <p className="text-lg leading-relaxed text-muted-foreground">
-                                We believe in "Visual Alchemy"—the process of transforming raw concepts into golden masterpieces. We don't just document; we interpret. Our approach is deeply collaborative, ensuring that your voice is amplified through our lens.
+                                We believe in &ldquo;Visual Alchemy&rdquo;—the process of transforming raw concepts into golden masterpieces. We don&apos;t just document; we interpret. Our approach is deeply collaborative, ensuring that your voice is amplified through our lens.
                             </p>
                             <p className="text-lg leading-relaxed text-muted-foreground">
                                 Perfection is not our goal; connection is. We strive to create content that stops the scroll, evokes emotion, and drives action.
@@ -125,7 +125,7 @@ export default async function AboutPage() {
             <section className="py-24 px-6 text-center">
                 <div className="max-w-3xl mx-auto space-y-8">
                     <h2 className="text-4xl md:text-5xl font-bold font-heading">Ready to write your story?</h2>
-                    <p className="text-xl text-muted-foreground">Let's collaborate and create something extraordinary together.</p>
+                    <p className="text-xl text-muted-foreground">Let&apos;s collaborate and create something extraordinary together.</p>
                     <Link href="/#contact">
                         <Button size="lg" className="group">
                             Start a Project

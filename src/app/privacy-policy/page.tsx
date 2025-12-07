@@ -20,8 +20,8 @@ export default async function PrivacyPolicyPage() {
                     Privacy Policy
                 </h1>
 
-                <div className="prose prose-lg dark:prose-invert max-w-none space-y-8 font-light leading-relaxed text-muted-foreground">
-                    <p className="text-xl text-foreground font-medium">Last Updated: December 2025</p>
+                <div className="prose prose-lg dark:prose-invert max-w-none space-y-8 leading-relaxed text-foreground">
+                    <p className="text-xl text-foreground font-medium">Last Updated: January 2026</p>
 
                     <p>
                         At Mediia, we respect your privacy and are committed to protecting the personal information you share with us. This policy outlines how we collect, use, and safeguard your data.
@@ -30,8 +30,8 @@ export default async function PrivacyPolicyPage() {
                     <section>
                         <h2 className="text-2xl font-bold text-foreground mb-4">1. Information We Collect</h2>
                         <ul className="list-disc pl-6 space-y-2">
-                            <li><strong>Personal Information:</strong> Name, email address, phone number, and company name when you fill out our contact forms or inquire about services.</li>
-                            <li><strong>Usage Data:</strong> Information on how you access and use our website, including device type, browser version, and pages visited (via cookies).</li>
+                            <li><strong className="text-foreground">Personal Information:</strong> Name, email address, phone number, and company name when you fill out our contact forms or inquire about services.</li>
+                            <li><strong className="text-foreground">Usage Data:</strong> Information on how you access and use our website, including device type, browser version, and pages visited (via cookies).</li>
                         </ul>
                     </section>
 

@@ -34,7 +34,7 @@ const servicesData: Record<string, {
         title: 'Brand Identity',
         subtitle: 'Visuals That Speak',
         description: 'Your brand is more than just a logo. We create comprehensive brand identity systems that define who you are and how you connect with your audience across all touchpoints.',
-        image: 'https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&q=80&w=2000',
+        image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=2000',
         features: ['Logo Design', 'Brand Guidelines', 'Color Palettes', 'Typography', 'Stationery Design', 'Brand Strategy'],
         benefits: [
             { title: 'Cohesive Look', desc: 'A unified visual language across all platforms.' },

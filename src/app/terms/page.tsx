@@ -20,8 +20,8 @@ export default async function TermsPage() {
                     Terms & Conditions
                 </h1>
 
-                <div className="prose prose-lg dark:prose-invert max-w-none space-y-8 font-light leading-relaxed text-muted-foreground">
-                    <p className="text-xl text-foreground font-medium">Last Updated: December 2025</p>
+                <div className="prose prose-lg dark:prose-invert max-w-none space-y-8 leading-relaxed text-foreground">
+                    <p className="text-xl text-foreground font-medium">Last Updated: January 2026</p>
 
                     <section>
                         <h2 className="text-2xl font-bold text-foreground mb-4">1. Agreement to Terms</h2>
@@ -39,13 +39,11 @@ export default async function TermsPage() {
 
                     <section>
                         <h2 className="text-2xl font-bold text-foreground mb-4">3. Intellectual Property</h2>
-                        <p>
-                            Unless otherwise stated in a specific client contract:
-                        </p>
+                        <p className="mb-3">Unless otherwise stated in a specific client contract:</p>
                         <ul className="list-disc pl-6 space-y-2">
-                            <li><strong>Client Content:</strong> You retain all rights to the raw assets and materials you provide to us.</li>
-                            <li><strong>Deliverables:</strong> Upon full payment, we grant you a perpetual, non-exclusive, worldwide license to use the final deliverables for your business purposes.</li>
-                            <li><strong>Agency Rights:</strong> Mediia retains the right to use the work created for self-promotion, including in our portfolio and social media, unless a non-disclosure agreement (NDA) is signed.</li>
+                            <li><strong className="text-foreground">Client Content:</strong> You retain all rights to the raw assets and materials you provide to us.</li>
+                            <li><strong className="text-foreground">Deliverables:</strong> Upon full payment, we grant you a perpetual, non-exclusive, worldwide license to use the final deliverables for your business purposes.</li>
+                            <li><strong className="text-foreground">Agency Rights:</strong> Mediia retains the right to use the work created for self-promotion, including in our portfolio and social media, unless a non-disclosure agreement (NDA) is signed.</li>
                         </ul>
                     </section>
 

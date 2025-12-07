@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
@@ -55,11 +54,11 @@ export const Contact = ({ settings }: ContactProps) => {
                             Get in Touch
                         </span>
                         <h2 className="text-5xl md:text-6xl font-bold font-heading mb-8">
-                            Let's Create Something <br />
+                            Let&apos;s Create Something <br />
                             <span className="text-white/50">Extraordinary.</span>
                         </h2>
                         <p className="text-white/60 text-lg mb-12 max-w-md">
-                            Ready to bring your vision to life? We're here to help you tell your story through cinematic video and photography.
+                            Ready to bring your vision to life? We&apos;re here to help you tell your story through cinematic video and photography.
                         </p>
 
                         <div className="space-y-8">

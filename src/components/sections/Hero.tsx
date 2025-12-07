@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/Button';
 import { motion } from 'framer-motion';
-import { ArrowRight, Star, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export const Hero = () => {
     return (

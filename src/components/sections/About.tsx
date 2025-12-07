@@ -57,10 +57,10 @@ export const About = () => {
                         initial={{ y: 20, opacity: 0 }}
                         whileInView={{ y: 0, opacity: 1 }}
                         transition={{ delay: 0.4 }}
-                        className="absolute -bottom-10 -left-10 bg-white p-6 rounded-3xl shadow-xl max-w-xs hidden md:block"
+                        className="absolute -bottom-6 left-4 right-4 md:-bottom-10 md:-left-10 md:right-auto bg-white p-4 md:p-6 rounded-2xl md:rounded-3xl shadow-xl max-w-xs md:max-w-sm"
                     >
-                        <p className="text-black font-medium text-lg">"Cinema is a matter of what's in the frame and what's out."</p>
-                        <p className="text-muted-foreground text-sm mt-2">- Martin Scorsese</p>
+                        <p className="text-black font-medium text-base md:text-lg">&ldquo;Cinema is a matter of what&apos;s in the frame and what&apos;s out.&rdquo;</p>
+                        <p className="text-muted-foreground text-xs md:text-sm mt-2">- Martin Scorsese</p>
                     </motion.div>
                 </motion.div>
             </div>
