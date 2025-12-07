@@ -100,7 +100,7 @@ export const ZoomableImage: React.FC<ZoomableImageProps> = ({ src, alt, classNam
     const [isPinching, setIsPinching] = useState(false);
 
     const handleTouchStart = (e: React.TouchEvent) => {
-        e.stopPropagation();
+        e.preventDefault();
         if (e.touches.length === 2) {
             // Pinch to zoom
             setIsPinching(true);
@@ -123,8 +123,8 @@ export const ZoomableImage: React.FC<ZoomableImageProps> = ({ src, alt, classNam
     };
 
     const handleTouchMove = (e: React.TouchEvent) => {
+        e.preventDefault();
         if (e.touches.length === 2 && isPinching) {
-            e.stopPropagation();
             // Pinch to zoom
             const touch1 = e.touches[0];
             const touch2 = e.touches[1];
@@ -137,7 +137,6 @@ export const ZoomableImage: React.FC<ZoomableImageProps> = ({ src, alt, classNam
             setScale(newScale);
             touchStartRef.current.distance = distance;
         } else if (e.touches.length === 1 && scale > 1) {
-            e.stopPropagation();
             // Single touch drag
             const touch = e.touches[0];
             setPosition({
@@ -148,7 +147,7 @@ export const ZoomableImage: React.FC<ZoomableImageProps> = ({ src, alt, classNam
     };
 
     const handleTouchEnd = (e: React.TouchEvent) => {
-        e.stopPropagation();
+        e.preventDefault();
         setIsPinching(false);
         if (scale === 1) {
             setPosition({ x: 0, y: 0 });
@@ -170,7 +169,7 @@ export const ZoomableImage: React.FC<ZoomableImageProps> = ({ src, alt, classNam
     return (
         <div
             ref={containerRef}
-            className={`relative w-full h-full overflow-hidden ${className}`}
+            className={`relative w-full h-full overflow-hidden touch-none ${className}`}
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
